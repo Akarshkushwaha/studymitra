@@ -114,7 +114,17 @@ file upload followed by queued transcription and session-specific summarization.
 Model inference is stubbed to avoid large downloads. Actual transcription and model
 quality require recordings, downloaded weights, and human references.
 
+An opt-in check runs real speech recognition. It downloads the `tiny.en` Whisper
+model and the upstream Whisper `jfk.flac` test clip, and is skipped unless
+`STUDYMITRA_MODEL_SMOKE=1` is set:
+
+```bash
+STUDYMITRA_MODEL_SMOKE=1 python -m unittest discover -s tests -p test_model_smoke.py -v
+# Windows PowerShell: $env:STUDYMITRA_MODEL_SMOKE="1"; python -m unittest discover -s tests -p test_model_smoke.py -v
+```
+
 The GitHub validation workflow additionally starts with Python 3.13 and NumPy 2
-loaded, executes the notebook cells in order, repeats Cell 1, checks that the host
-NumPy remains unchanged, and sends a real queued request to the isolated server.
-It then runs the application regression suite in the private Python 3.12 runtime.
+loaded, installs system FFmpeg, executes the notebook cells in order, repeats Cell 1,
+checks that the host NumPy remains unchanged, and sends a real queued request to the
+isolated server. It then runs the application regression suite and the real speech
+recognition check in the private Python 3.12 runtime.

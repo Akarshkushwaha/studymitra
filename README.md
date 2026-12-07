@@ -1,6 +1,6 @@
 # StudyMitra.ai — AI-Powered Lecture Intelligence 🎓
 
-[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Akarshkushwaha/AI-Lecture-Intelligence-Tool/blob/main/lecture-intelligence-tool.ipynb)
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Akarshkushwaha/studymitra/blob/main/lecture-intelligence-tool.ipynb)
 
 StudyMitra turns recorded lectures into study material. Upload an audio/video file,
 generate a timestamped transcript, then summarize it, identify concepts, ask questions,
